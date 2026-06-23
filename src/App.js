@@ -1,24 +1,51 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
+import CEODashboard from "./pages/CEODashboard";
+import SalesDashboard from "./pages/SalesDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ProductionDashboard from "./pages/ProductionDashboard";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {/* Login page */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/reset-password/:token" element={<Login />} />
+        {/* CEO Dashboard */}
+        <Route
+          path="/dashboard/ceo"
+          element={
+            <ProtectedRoute>
+              <CEODashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Sales Dashboard */}
+        <Route
+          path="/dashboard/sales"
+          element={
+            <ProtectedRoute>
+              <SalesDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Production Dashboard */}
+        <Route
+          path="/dashboard/production"
+          element={
+            <ProtectedRoute>
+              <ProductionDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Redirect any unknown path to login */}
+        <Route path="*" element={<Navigate to="/login" />} />
+      </Routes>
+    </Router>
   );
 }
 

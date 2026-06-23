@@ -1,0 +1,654 @@
+/* src/styles/Reports.css */
+
+/* ===== Container ===== */
+.reports-container {
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* ===== Headings ===== */
+.reports-container h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.reports-container h3 {
+  font-size: 20px;
+  margin: 20px 0 10px;
+  color: #444;
+}
+
+/* ===== Search Input ===== */
+.search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.search-input:focus {
+  border-color: #0088FE;
+  box-shadow: 0 0 5px rgba(0,136,254,0.3);
+}
+
+/* ===== Export Button ===== */
+.btn-export {
+  padding: 8px 16px;
+  background-color: #0088FE;
+  color: #fff;
+  font-size: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 15px;
+}
+
+.btn-export:hover {
+  background-color: #005bb5;
+  transform: translateY(-1px);
+}
+
+/* ===== Table Styles ===== */
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-top: 10px;
+}
+
+.sales-table th {
+  background-color: #0088FE;
+  color: #fff;
+  padding: 10px 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sales-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.sales-table tr:hover {
+  background-color: #f1f7ff;
+}
+
+/* ===== BOM & Delivery Buttons ===== */
+.bom-btn,
+.delivery-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.bom-btn {
+  background-color: #00C49F;
+}
+
+.bom-btn:hover {
+  background-color: #009870;
+}
+
+.delivery-btn {
+  background-color: #FF8042;
+}
+
+.delivery-btn:hover {
+  background-color: #e66a28;
+}
+
+/* ============================= */
+/* MODAL & BOM TABLE STYLING FIX */
+/* ============================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background-color: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  color: #333;
+}
+
+/* BOM TABLE INSIDE MODAL */
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-top: 10px;
+}
+
+.bom-table th {
+  background-color: #0088FE;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.bom-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  color: #333 !important;
+}
+
+.bom-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.bom-table tr:hover {
+  background-color: #f1f7ff;
+}
+
+/* CANCEL BUTTON AT BOTTOM */
+.cancel-btn {
+  margin-top: 15px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #ddd;
+  color: #333;
+  align-self: center;
+}
+
+.cancel-btn:hover {
+  background-color: #ccc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+/* ===== Charts Wrapper ===== */
+.chart-wrapper {
+  background-color: #fff;
+  padding: 15px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .reports-container {
+    padding: 15px;
+  }
+
+  .sales-table th,
+  .sales-table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .search-input {
+    max-width: 100%;
+  }
+
+  .btn-export {
+    width: 100%;
+    text-align: center;
+  }
+}
+.delivery-report-section {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f5f7fa;
+  border-radius: 10px;
+}
+
+.month-input {
+  padding: 8px;
+  margin: 10px 0;
+}
+
+.report-summary-box {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.delivery-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.delivery-table th,
+.delivery-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.completed-badge {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.pending-badge {
+  background-color: #ffcdd2;
+  color: #b71c1c;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+/* ===== FORCE TEXT VISIBILITY FIX ===== */
+
+.delivery-report-section h3,
+.delivery-report-section label,
+.delivery-report-section p,
+.delivery-report-section span {
+  color: #222 !important;
+}
+
+/* Month input text fix */
+.month-input {
+  color: #222 !important;
+  background-color: #fff;
+  border: 1px solid #ccc;
+}
+
+/* Report summary text visible */
+.report-summary-box {
+  color: #222 !important;
+}
+
+/* Table text force visible */
+.delivery-table {
+  background-color: #ffffff;
+}
+
+.delivery-table th {
+  background-color: #0088FE;
+  color: #ffffff !important;
+}
+
+.delivery-table td {
+  color: #333 !important;
+  background-color: #ffffff;
+}
+
+/* Zebra effect for clarity */
+.delivery-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Mobile text clarity */
+@media (max-width: 768px) {
+  .delivery-report-section {
+    padding: 15px;
+  }
+
+  .report-summary-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .delivery-table th,
+  .delivery-table td {
+    font-size: 13px;
+  }
+}
+/* ===== BOM Table Modal for Reports ===== */
+.bom-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.bom-card h4 {
+  margin-bottom: 10px;
+  color: #0088FE;
+}
+
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.bom-table th,
+.bom-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+  font-size: 14px;
+  color: #333;
+}
+
+.bom-table th {
+  background-color: #0088FE;
+  color: #fff;
+}
+
+.bom-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.bom-table tr:hover {
+  background-color: #f1f7ff;
+}
+
+/* Total row at the bottom */
+.bom-total {
+  margin-top: 10px;
+  font-weight: 600;
+  text-align: right;
+  font-size: 15px;
+  color: #222;
+}
+
+/* Remove extra spacing for modal scroll */
+.modal-content.large-modal .bom-card {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Search input in BOM modal */
+.ceo-search-input {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.ceo-search-input:focus {
+  border-color: #0088FE;
+  box-shadow: 0 0 5px rgba(0,136,254,0.3);
+}
+/* =========================================
+   FULL MOBILE OPTIMIZATION - REPORTS PAGE
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Container padding reduce */
+  .reports-container {
+    padding: 15px;
+  }
+
+  .reports-container h2 {
+    font-size: 22px;
+  }
+
+  .reports-container h3 {
+    font-size: 16px;
+  }
+
+  /* Search full width */
+  .search-input {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+
+  /* Export button full width */
+  .btn-export {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* Sales table horizontal scroll */
+  .sales-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .sales-table th,
+  .sales-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  /* Delivery section layout fix */
+  .report-summary-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .delivery-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .delivery-table th,
+  .delivery-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  /* BOM modal scroll safe */
+  .bom-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  /* Modal full fit */
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  /* Modal cancel button full width */
+  .cancel-btn {
+    width: 100%;
+  }
+
+  /* BOM search input full width */
+  .ceo-search-input {
+    max-width: 100%;
+  }
+
+  /* Chart wrapper adjust */
+  .chart-wrapper {
+    padding: 12px;
+  }
+}
+
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+
+  .reports-container {
+    padding: 10px;
+  }
+
+  .reports-container h2 {
+    font-size: 18px;
+  }
+
+  .reports-container h3 {
+    font-size: 15px;
+  }
+
+  .sales-table th,
+  .sales-table td,
+  .delivery-table th,
+  .delivery-table td,
+  .bom-table th,
+  .bom-table td {
+    font-size: 12px;
+  }
+
+  .btn-export,
+  .cancel-btn,
+  .bom-btn,
+  .delivery-btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .month-input {
+    width: 100%;
+  }
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.btn-export {
+  background: #10b981;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-export:hover {
+  background: #059669;
+}
+/* ===== REPORT FILTERS ===== */
+
+.report-filters {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.report-filters input,
+.report-filters select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 150px;
+}
+@media (max-width:768px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+.sales-table + h3 {
+  margin-top: 35px;
+}
+.status{
+padding:4px 10px;
+border-radius:6px;
+font-weight:600;
+font-size:12px;
+display:inline-block;
+}
+
+/* pending */
+.status.PENDING{
+background:#fff3cd;
+color:#856404;
+}
+
+/* production */
+.status.IN_PRODUCTION{
+background:#cce5ff;
+color:#004085;
+}
+
+/* delivered */
+.status.DELIVERED{
+background:#d4edda;
+color:#155724;
+}
+
+/* partial */
+.status.PARTIAL_DELIVERED{
+background:#ffe5b4;
+color:#8a4b00;
+}
+
+/* completed */
+.status.COMPLETED{
+background:#d1ecf1;
+color:#0c5460;
+}
+.report-total-row {
+  background: #dff6f0;
+  font-weight: bold;
+}
+
+.report-total-row td {
+  padding: 12px;
+  border-top: 2px solid #0f766e;
+}

@@ -1,0 +1,492 @@
+/* ==============================
+   GLOBAL
+============================== */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f4f6f9;
+}
+
+.bom-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+.bom-page h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ==============================
+   PROJECT DROPDOWN
+============================== */
+.project-select {
+  margin-bottom: 20px;
+}
+
+.project-select label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.project-select select {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.project-select select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* ==============================
+   PROJECT SUMMARY
+============================== */
+.project-summary {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.project-summary h4 {
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.summary-grid span {
+  font-size: 12px;
+  color: #6b7280;
+  display: block;
+}
+
+.summary-grid strong {
+  font-size: 14px;
+  color: #111827;
+}
+
+/* ==============================
+   SEARCH INPUT
+============================== */
+.ceo-search-input {
+  width: 100%;
+  padding: 8px 10px;
+  margin: 10px 0 15px 0;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.ceo-search-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* ==============================
+   BOM TABLE CARD
+============================== */
+.bom-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.bom-card h4 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #1f2937;
+}
+/* ==============================
+   BOM MASTER TABLE (NEW STYLE)
+============================== */
+
+.bom-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.bom-master-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 14px;
+  table-layout: auto;
+}
+
+/* Proper Header Fix */
+.bom-master-table th {
+  white-space: nowrap;
+}
+.bom-table-head th {
+  position: sticky;
+  top: 0;
+  background: #1f2937;
+  z-index: 5;
+}
+/* Table Header */
+.bom-table-head th {
+  background: #1f2937;
+  color: #ffffff;
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+}
+
+/* Table Body */
+.bom-master-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f1f1;
+  color: #374151;
+}
+
+/* Zebra Striping */
+.bom-master-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* Hover Effect */
+.bom-master-table tbody tr:hover {
+  background: #eef2ff;
+  transition: 0.2s ease-in-out;
+}
+
+/* No Data */
+.no-data {
+  text-align: center;
+  padding: 15px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bom-master-table {
+    font-size: 12px;
+  }
+
+  .bom-table-head th,
+  .bom-master-table td {
+    padding: 8px;
+  }
+}
+/* ==============================
+   TOTAL SECTION
+============================== */
+.bom-total {
+  text-align: right;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #111827;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+.btn-modern {
+  padding: 8px 14px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+  transition: 0.2s ease;
+}
+
+.btn-modern:hover {
+  background: #1e40af;
+}
+
+.btn-edit {
+  background: #10b981;
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 5px;
+  font-size: 12px;
+}
+
+.btn-edit:hover {
+  background: #059669;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* ==============================
+   HISTORY SECTION
+============================== */
+.history-section {
+  margin-top: 25px;
+}
+
+.history-section h4 {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.history-card {
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+/* ==============================
+   MODAL
+============================== */
+
+.modal-content {
+  background: #ffffff;
+  width: 95%;
+  max-width: 900px; /* 👈 Increase width */
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  margin-bottom: 10px;
+}
+
+.btn-close {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: none;
+  background: #6b7280;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-close:hover {
+  background: #4b5563;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bom-page {
+    padding: 15px;
+  }
+}
+/* Modal overlay and content */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+
+
+/* Close button */
+.btn-close-modal {
+  margin-top: 15px;
+  background: #ef4444;
+  color: #fff;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* =========================================
+   FULL MOBILE OPTIMIZATION - BOM PAGE
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Page Padding Reduce */
+  .bom-page {
+    padding: 15px;
+  }
+
+  .bom-page h2 {
+    font-size: 20px;
+  }
+
+  /* Project Dropdown */
+  .project-select select {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  /* Summary Grid Stack */
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Table Scroll Support */
+  .bom-table-container {
+    overflow-x: auto;
+  }
+
+  .bom-master-table {
+    font-size: 12px;
+    min-width: 600px;
+  }
+
+  .bom-table-head th,
+  .bom-master-table td {
+    padding: 8px;
+  }
+
+  /* Buttons Full Width */
+  .btn-modern,
+  .btn-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Action buttons stack */
+  .btn-edit,
+  .btn-delete {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  /* History Section Adjust */
+  .history-card {
+    font-size: 12px;
+  }
+
+  /* Modal Full Fit */
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px;
+    border-radius: 10px;
+  }
+
+  .btn-close,
+  .btn-close-modal {
+    width: 100%;
+  }
+
+  /* Search Input */
+  .ceo-search-input {
+    font-size: 14px;
+  }
+
+  /* Total Section Center */
+  .bom-total {
+    text-align: center;
+    font-size: 14px;
+  }
+}
+
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+
+  .bom-page {
+    padding: 12px;
+  }
+
+  .bom-page h2 {
+    font-size: 18px;
+  }
+
+  .bom-master-table {
+    font-size: 11px;
+  }
+
+  .bom-table-head th,
+  .bom-master-table td {
+    padding: 6px;
+  }
+
+  .btn-modern,
+  .btn-edit,
+  .btn-delete,
+  .btn-close-modal {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .project-summary {
+    padding: 12px;
+  }
+}
